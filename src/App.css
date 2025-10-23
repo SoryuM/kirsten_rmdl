@@ -1,42 +1,359 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
+/* ================================
+   Base & Layout
+=================================== */
+:root {
+  --bg: #fff7f0;
+  --card: #fff;
+  --accent: #ff7a59;
+  --muted: #7a7a7a;
+  --green: #3bb54a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body, html, #root {
+  height: 100%;
+  margin: 0;
+  font-family: Inter, system-ui, Arial;
+}
+
+.app-root {
+  background: var(--bg);
+  min-height: 100vh;
+  color: #333;
+}
+
+/* ================================
+   Header
+=================================== */
+.header {
+  padding: 18px 28px;
+  background: linear-gradient(90deg, #ffecd9, #fff7f0);
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 26px;
+  color: var(--accent);
+  letter-spacing: 0.6px;
+}
+
+.brand p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ================================
+   Main Layout
+=================================== */
+.main {
+  display: flex;
+  gap: 22px;
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.left-column {
+  flex: 0.9;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.right-column {
+  flex: 1.6;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ================================
+   Featured Card
+=================================== */
+.featured-card {
+  background: var(--card);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  gap: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.featured-card img {
+  width: 150px;
+  height: 120px;
+  object-fit: cover;
+}
+
+.featured-info {
+  padding: 12px;
+}
+
+.featured-info h3 {
+  margin: 0 0 6px 0;
+}
+
+.featured-info .desc {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.featured-price {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 18px;
+}
+
+/* ================================
+   Product List
+=================================== */
+.product-list h2 {
+  margin: 0 0 8px 0;
+  padding: 4px 0;
+  color: #333;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.product-card {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.product-card img {
+  width: 110px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.product-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.product-info h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.desc {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.stock {
+  color: var(--green);
+  font-size: 13px;
+  margin: 0;
+}
+
+.price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.price {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty-controls button {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: none;
+  background: #ffd6c8;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.qty {
+  min-width: 26px;
   text-align: center;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+/* ================================
+   Product Actions
+=================================== */
+.product-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
+.btn-add {
+  flex: 1;
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-add:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ================================
+   Cart Summary
+=================================== */
+.cart-summary {
+  background: var(--card);
+  padding: 12px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+}
+
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cart-table th,
+.cart-table td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid #f2f2f2;
+}
+
+.cart-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.cart-total {
+  font-weight: 700;
+  color: #333;
+}
+
+.cart-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-clear {
+  background: #f2f2f2;
+  border: none;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-buy {
+  background: var(--green);
+  color: white;
+  border: none;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* ================================
+   Receipt Modal
+=================================== */
+.receipt-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+}
+
+.receipt-card {
+  background: white;
+  padding: 18px;
+  border-radius: 10px;
+  width: 92%;
+  max-width: 560px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.receipt-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.receipt-table th,
+.receipt-table td {
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+
+.receipt-total {
+  margin-top: 10px;
+  font-size: 18px;
+  text-align: right;
+  font-weight: 700;
+}
+
+.receipt-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.btn-close {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* ================================
+   Responsive
+=================================== */
+@media (max-width: 900px) {
+  .main {
+    flex-direction: column;
+    padding: 10px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .left-column,
+  .right-column {
+    width: 100%;
   }
-}
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   }
-}
-
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
 }
